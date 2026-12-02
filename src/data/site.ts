@@ -23,6 +23,7 @@ export interface ResearchItem {
   id: string;
   title: string;
   organization: string;
+  organizationUrl?: string;
   time: string;
   summary: string;
   question: string;
@@ -141,6 +142,7 @@ export const site: Site = {
       id: "fluidlsm",
       title: "FluidLSM and adaptive RocksDB tuning",
       organization: "Smart & Scalable Data Systems Lab · Brandeis University",
+      organizationUrl: "https://ssd-brandeis.github.io/",
       time: "May 2025 to present",
       summary:
         "I lead the FluidLSM evaluation of LLM-based RocksDB tuning under faculty supervision, working with PhD researchers.",
