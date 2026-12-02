@@ -640,8 +640,27 @@ test("keeps supporting text at readable sizes", async ({ page }) => {
   }
 });
 
-test("keeps labels readable to assistive technology", async ({ page }) => {
+test("exposes named link groups to assistive technology", async ({ page }) => {
   await page.goto("/");
+
+  await expect(
+    page.getByRole("navigation", { name: "Primary links" }),
+  ).toBeVisible();
+  const contactLinks = page.getByRole("navigation", {
+    name: "Contact links",
+  });
+  await expect(
+    contactLinks.getByRole("link", { name: site.profile.email }),
+  ).toHaveAttribute("href", `mailto:${site.profile.email}`);
+  await expect(
+    contactLinks.getByRole("link", { name: "LinkedIn" }),
+  ).toHaveAttribute("href", site.profile.linkedin);
+  await expect(
+    contactLinks.getByRole("link", { name: "GitHub" }),
+  ).toHaveAttribute("href", site.profile.githubUrl);
+  await expect(
+    contactLinks.getByRole("link", { name: "Résumé" }),
+  ).toHaveAttribute("href", site.profile.resumePath);
 
   await expect(page.locator(".research-primary .method-line")).toContainText(
     "RocksDB · LSM trees",

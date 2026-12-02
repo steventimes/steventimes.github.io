@@ -166,15 +166,11 @@ a:hover {
 .hero__copy {
   min-width: 0;
 }
-.hero__eyebrow,
 .section-kicker {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.5;
-}
-.hero__eyebrow {
-  color: var(--signal-dark);
 }
 .hero h1 {
   overflow-wrap: anywhere;

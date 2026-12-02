@@ -25,7 +25,7 @@ import "../styles/global.css";
   <SiteHeader
     name={site.name}
     navigation={site.navigation}
-    resumePath={site.resumePath}
+    resumePath={site.profile.resumePath}
   />
 
   <main id="main-content">
@@ -78,13 +78,7 @@ import "../styles/global.css";
     </Section>
 
     <Section id="contact" title="Contact">
-      <Contact
-        text={site.contactText}
-        email={site.email}
-        linkedin={site.linkedin}
-        github={site.githubUrl}
-        resumePath={site.resumePath}
-      />
+      <Contact text={site.contactText} profile={site.profile} />
     </Section>
   </main>
 

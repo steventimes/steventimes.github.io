@@ -14,6 +14,7 @@ export interface Profile {
   photoPath: string;
   resumePath: string;
   email: string;
+  linkedin: string;
   githubUrl: string;
   metadata: Array<{ label: string; value: string }>;
 }
@@ -88,10 +89,6 @@ interface Site {
   name: string;
   role: string;
   location: string;
-  email: string;
-  linkedin: string;
-  githubUrl: string;
-  resumePath: string;
   navigation: NavigationItem[];
   profile: Profile;
   research: {
@@ -111,10 +108,6 @@ export const site: Site = {
   name: "Hongchen (Steven) Yang",
   role: "Brandeis computer science student researching adaptive storage systems and building AI agent workflows.",
   location: "Waltham, MA",
-  email: "stevenyang0316@gmail.com",
-  linkedin: "https://www.linkedin.com/in/hongchen-yang-3803b4294/",
-  githubUrl: "https://github.com/steventimes",
-  resumePath: "/resume.pdf",
 
   navigation: [
     { label: "Research", href: "#research" },
@@ -130,6 +123,7 @@ export const site: Site = {
     photoPath: "/headphoto.jpg",
     resumePath: "/resume.pdf",
     email: "stevenyang0316@gmail.com",
+    linkedin: "https://www.linkedin.com/in/hongchen-yang-3803b4294/",
     githubUrl: "https://github.com/steventimes",
     metadata: [
       { label: "Degree", value: "B.S. Computer Science" },

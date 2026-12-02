@@ -16,7 +16,7 @@ const { name, profile, location } = Astro.props;
       <h1 id="intro-title">{name}</h1>
       <p class="hero__role">{profile.role}</p>
       <p class="hero__intro">{profile.intro}</p>
-      <div class="hero__actions" aria-label="Primary links">
+      <nav class="hero__actions" aria-label="Primary links">
         <a class="hero__email" href={`mailto:${profile.email}`}>
           Email<span aria-hidden="true"> ↗</span>
         </a>
@@ -24,7 +24,7 @@ const { name, profile, location } = Astro.props;
           GitHub
         </a>
         <a href={profile.resumePath}>Résumé</a>
-      </div>
+      </nav>
     </div>
 
     <dl class="hero__metadata" aria-label="Education summary">

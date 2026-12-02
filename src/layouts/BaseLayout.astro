@@ -3,12 +3,12 @@ import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource/ibm-plex-mono";
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   imageAlt: string;
 }
 
-const { title = "Home", description = "Personal site", imageAlt } = Astro.props;
+const { title, description, imageAlt } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site!);
 const socialImageUrl = new URL("/headphoto.jpg", Astro.site!);
 ---
