@@ -1,0 +1,11 @@
+---
+interface Props {
+  githubUrl: string;
+  resumePath: string;
+}
+
+const { githubUrl, resumePath } = Astro.props;
+---
+
+<a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+<a href={resumePath}>Résumé</a>

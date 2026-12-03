@@ -1,4 +1,5 @@
 ---
+import ProfileLinks from "./ProfileLinks.astro";
 interface Props {
   text: string;
   email: string;
@@ -14,7 +15,6 @@ const { text, email, linkedin, github, resumePath } = Astro.props;
   <div class="contact-block__links">
     <a class="contact-block__email" href={`mailto:${email}`}>{email}<span aria-hidden="true"> ↗</span></a>
     <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-    <a href={github} target="_blank" rel="noreferrer">GitHub</a>
-    <a href={resumePath}>Résumé</a>
+    <ProfileLinks githubUrl={github} resumePath={resumePath} />
   </div>
 </div>
