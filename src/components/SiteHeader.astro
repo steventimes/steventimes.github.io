@@ -9,57 +9,59 @@ interface Props {
 
 const { name, navigation, resumePath } = Astro.props;
 ---
+
 <header class="site-header">
   <nav class="site-header__nav" aria-label="Primary navigation">
     <a class="site-header__name" href="#about">
-      <span class="site-header__mark" aria-hidden="true">HY</span>
+      <span class="site-header__mark" aria-hidden="true">
+        HY
+      </span>
       <span>{name}</span>
     </a>
 
     <div class="site-header__links">
-      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      {navigation.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
     </div>
 
     <div class="site-header__actions">
-      <a href={resumePath}>Résumé<span aria-hidden="true"> ↗</span></a>
+      <a href={resumePath}>
+        Résumé<span aria-hidden="true"> ↗</span>
+      </a>
     </div>
 
-    <details class="mobile-menu site-header__menu">
-      <summary>Menu</summary>
-      <div>
-        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    <div class="mobile-menu site-header__menu">
+      <button type="button" popovertarget="mobile-navigation">
+        Menu
+      </button>
+      <div id="mobile-navigation" popover="auto">
+        {navigation.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
         <a href={resumePath}>Résumé</a>
       </div>
-    </details>
+    </div>
   </nav>
 </header>
 
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>(".site-header__menu");
+  const menu = document.querySelector<HTMLDivElement>(".site-header__menu");
+  const panel = document.querySelector<HTMLDivElement>("#mobile-navigation");
 
-  if (menu) {
+  if (menu && panel) {
     menu.addEventListener("click", (event) => {
       if (event.target instanceof Element && event.target.closest("a")) {
-        menu.open = false;
+        panel.hidePopover();
       }
     });
 
     menu.addEventListener("focusout", (event) => {
-      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) {
-        menu.open = false;
-      }
-    });
-
-    menu.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.open) {
-        menu.open = false;
-        menu.querySelector("summary")?.focus();
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) {
-        menu.open = false;
+      if (
+        event.relatedTarget instanceof Node &&
+        !menu.contains(event.relatedTarget)
+      ) {
+        panel.hidePopover();
       }
     });
   }

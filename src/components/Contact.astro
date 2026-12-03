@@ -1,20 +1,28 @@
 ---
 import ProfileLinks from "./ProfileLinks.astro";
+import type { Profile } from "../data/site";
+
 interface Props {
   text: string;
-  email: string;
-  linkedin: string;
-  github: string;
-  resumePath: string;
+  profile: Profile;
 }
 
-const { text, email, linkedin, github, resumePath } = Astro.props;
+const { text, profile } = Astro.props;
 ---
+
 <div class="contact-block">
   <p>{text}</p>
-  <div class="contact-block__links">
-    <a class="contact-block__email" href={`mailto:${email}`}>{email}<span aria-hidden="true"> ↗</span></a>
-    <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-    <ProfileLinks githubUrl={github} resumePath={resumePath} />
-  </div>
+  <nav class="contact-block__links" aria-label="Contact links">
+    <a class="contact-block__email" href={`mailto:${profile.email}`}>
+      {profile.email}
+      <span aria-hidden="true"> ↗</span>
+    </a>
+    <a href={profile.linkedin} target="_blank" rel="noreferrer">
+      LinkedIn
+    </a>
+    <ProfileLinks
+      githubUrl={profile.githubUrl}
+      resumePath={profile.resumePath}
+    />
+  </nav>
 </div>
