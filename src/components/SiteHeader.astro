@@ -27,7 +27,7 @@ const { name, navigation, resumePath } = Astro.props;
 
     <div class="site-header__actions">
       <a href={resumePath}>
-        Résumé<span aria-hidden="true"> ↗</span>
+        Resume<span aria-hidden="true"> ↗</span>
       </a>
     </div>
 
@@ -39,7 +39,7 @@ const { name, navigation, resumePath } = Astro.props;
         {navigation.map((item) => (
           <a href={item.href}>{item.label}</a>
         ))}
-        <a href={resumePath}>Résumé</a>
+        <a href={resumePath}>Resume</a>
       </div>
     </div>
   </nav>

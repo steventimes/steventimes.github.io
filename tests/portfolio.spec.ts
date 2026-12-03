@@ -43,7 +43,7 @@ test("renders the research-first hero and research hierarchy", async ({
     introduction.getByRole("link", { name: "GitHub", exact: true }),
   ).toHaveAttribute("href", site.profile.githubUrl);
   await expect(
-    introduction.getByRole("link", { name: "Résumé", exact: true }),
+    introduction.getByRole("link", { name: "Resume", exact: true }),
   ).toHaveAttribute("href", site.profile.resumePath);
   await expect(
     introduction.getByText("B.S. Computer Science", { exact: true }),
@@ -212,7 +212,7 @@ test("serves the résumé, portrait, favicon, and production assets", async ({
   const resumePath = await page
     .locator("#about")
     .getByRole("link", {
-      name: "Résumé",
+      name: "Resume",
       exact: true,
     })
     .getAttribute("href");
@@ -659,7 +659,7 @@ test("exposes named link groups to assistive technology", async ({ page }) => {
     contactLinks.getByRole("link", { name: "GitHub" }),
   ).toHaveAttribute("href", site.profile.githubUrl);
   await expect(
-    contactLinks.getByRole("link", { name: "Résumé" }),
+    contactLinks.getByRole("link", { name: "Resume" }),
   ).toHaveAttribute("href", site.profile.resumePath);
 
   await expect(page.locator(".research-primary .method-line")).toContainText(
@@ -885,7 +885,7 @@ test("keeps the last mobile navigation link reachable in a short viewport", asyn
   for (let i = 0; i < linkCount; i += 1) {
     await page.keyboard.press("Tab");
   }
-  await expect(lastLink).toHaveText("Résumé");
+  await expect(lastLink).toHaveText("Resume");
   await expect(lastLink).toBeFocused();
   const lastLinkBounds = await lastLink.boundingBox();
   expect(lastLinkBounds).not.toBeNull();
