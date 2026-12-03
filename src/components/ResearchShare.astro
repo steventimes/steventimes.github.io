@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<div class="research-share">
+  <a href={`#${id}`} aria-label={`Link to ${title}`}>
+    Link to research
+  </a>
+  <button type="button" hidden aria-label={`Copy link to ${title}`}>
+    Copy link
+  </button>
+  <p role="status"></p>
+</div>

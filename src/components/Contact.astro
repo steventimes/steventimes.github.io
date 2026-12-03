@@ -1,4 +1,5 @@
 ---
+import ProfileLinks from "./ProfileLinks.astro";
 import type { Profile } from "../data/site";
 
 interface Props {
@@ -19,9 +20,9 @@ const { text, profile } = Astro.props;
     <a href={profile.linkedin} target="_blank" rel="noreferrer">
       LinkedIn
     </a>
-    <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-      GitHub
-    </a>
-    <a href={profile.resumePath}>Résumé</a>
+    <ProfileLinks
+      githubUrl={profile.githubUrl}
+      resumePath={profile.resumePath}
+    />
   </nav>
 </div>

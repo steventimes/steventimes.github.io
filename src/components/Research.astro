@@ -1,4 +1,5 @@
 ---
+import ResearchShare from "./ResearchShare.astro";
 import type { ResearchItem } from "../data/site";
 
 interface Props {
@@ -19,14 +20,12 @@ const { primary, secondary } = Astro.props;
       <div class="research-meta">
         <p>
           {primary.organizationUrl ? (
-            <a
-              href={primary.organizationUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={primary.organizationUrl} target="_blank" rel="noreferrer">
               {primary.organization}
             </a>
-          ) : primary.organization}
+          ) : (
+            primary.organization
+          )}
         </p>
         <p>{primary.time}</p>
       </div>
@@ -38,15 +37,7 @@ const { primary, secondary } = Astro.props;
       <p>{primary.contribution}</p>
     </div>
     <p class="method-line">{primary.methods.join(" · ")}</p>
-    <div class="research-share">
-      <a href={`#${primary.id}`} aria-label={`Link to ${primary.title}`}>
-        Link to research
-      </a>
-      <button type="button" hidden aria-label={`Copy link to ${primary.title}`}>
-        Copy link
-      </button>
-      <p role="status"></p>
-    </div>
+    <ResearchShare id={primary.id} title={primary.title} />
   </article>
 
   <article id={secondary.id} class="research-secondary">
@@ -67,19 +58,7 @@ const { primary, secondary } = Astro.props;
       <p>{secondary.contribution}</p>
     </div>
     <p class="method-line">{secondary.methods.join(" · ")}</p>
-    <div class="research-share">
-      <a href={`#${secondary.id}`} aria-label={`Link to ${secondary.title}`}>
-        Link to research
-      </a>
-      <button
-        type="button"
-        hidden
-        aria-label={`Copy link to ${secondary.title}`}
-      >
-        Copy link
-      </button>
-      <p role="status"></p>
-    </div>
+    <ResearchShare id={secondary.id} title={secondary.title} />
   </article>
 </div>
 
