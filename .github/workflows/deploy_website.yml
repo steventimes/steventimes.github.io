@@ -22,7 +22,9 @@ jobs:
     permissions:
       contents: read
       pages: read
-    runs-on: ubuntu-latest
+    # Pin: ubuntu-latest (26.04) ships a packages.microsoft.com apt source
+    # that returns 403, breaking `playwright install --with-deps`.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
       group: pages-build-${{ github.ref }}
@@ -51,7 +53,12 @@ jobs:
 
       - name: Install browser
         if: steps.impact.outputs.browser == 'true'
-        run: npx playwright install --with-deps chromium
+        run: |
+          # Chromium deps come from the Ubuntu archive; drop the runner's
+          # Microsoft apt source so a broken third-party repo cannot fail
+          # the apt-get update inside --with-deps.
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources
+          npx playwright install --with-deps chromium
 
       - name: Verify built UI
         if: steps.impact.outputs.browser == 'true'
