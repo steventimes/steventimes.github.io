@@ -409,6 +409,21 @@ a {
   margin: 0;
   color: var(--slate);
 }
+.research-share__fallback {
+  flex-basis: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  border: 1px solid var(--rule);
+  padding: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.research-share__fallback[hidden] {
+  display: none;
+}
 .research-heading {
   display: grid;
   gap: 0.9rem;

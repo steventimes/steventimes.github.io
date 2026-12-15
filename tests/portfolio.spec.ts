@@ -100,19 +100,34 @@ test("copies a research deep link with keyboard and reports clipboard failure", 
   );
   await button.click();
   await expect(research.getByRole("status")).toHaveText(
-    "Copy failed. Use the research link to copy it.",
+    "Copy failed. The full link is selected below — press Ctrl+C (Cmd+C on Mac) to copy it.",
   );
-  await expect(button).toBeFocused();
+  const fallback = research.getByRole("textbox", {
+    name: /Full research link/,
+  });
+  await expect(fallback).toBeFocused();
+  await expect(fallback).toHaveValue(
+    `${new URL(page.url()).origin}/?source=portfolio#fluidlsm`,
+  );
+  expect(
+    await fallback.evaluate(
+      (input: HTMLInputElement) =>
+        input.selectionStart === 0 &&
+        input.selectionEnd === input.value.length,
+    ),
+  ).toBe(true);
   await page.evaluate(() =>
     Object.defineProperty(navigator, "clipboard", {
       value: undefined,
       configurable: true,
     }),
   );
-  await button.click();
+  await button.focus();
+  await page.keyboard.press("Enter");
   await expect(research.getByRole("status")).toHaveText(
-    "Copy unavailable. Use the research link to copy it.",
+    "Copy unavailable. The full link is selected below — press Ctrl+C (Cmd+C on Mac) to copy it.",
   );
+  await expect(fallback).toBeFocused();
   await expect(link).toHaveAttribute("href", "#fluidlsm");
 });
 

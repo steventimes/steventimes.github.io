@@ -67,12 +67,29 @@ const { primary, secondary } = Astro.props;
     const link = share.querySelector<HTMLAnchorElement>("a")!;
     const button = share.querySelector<HTMLButtonElement>("button")!;
     const status = share.querySelector<HTMLElement>("[role=status]")!;
+    const fallback = document.createElement("input");
+    fallback.type = "text";
+    fallback.readOnly = true;
+    fallback.hidden = true;
+    fallback.className = "research-share__fallback";
+    fallback.setAttribute(
+      "aria-label",
+      "Full research link. Press Control C or Command C to copy it.",
+    );
+    fallback.addEventListener("focus", () => fallback.select());
+    share.append(fallback);
+    const showManualCopy = (message: string) => {
+      fallback.value = link.href;
+      fallback.hidden = false;
+      status.textContent = `${message} The full link is selected below — press Ctrl+C (Cmd+C on Mac) to copy it.`;
+      fallback.focus();
+      fallback.select();
+    };
     button.hidden = false;
     button.addEventListener("click", async () => {
       if (button.getAttribute("aria-disabled") === "true") return;
       if (!navigator.clipboard?.writeText) {
-        status.textContent =
-          "Copy unavailable. Use the research link to copy it.";
+        showManualCopy("Copy unavailable.");
         return;
       }
       button.setAttribute("aria-disabled", "true");
@@ -80,9 +97,10 @@ const { primary, secondary } = Astro.props;
       status.textContent = "Copying…";
       try {
         await navigator.clipboard.writeText(link.href);
+        fallback.hidden = true;
         status.textContent = "Link copied.";
       } catch {
-        status.textContent = "Copy failed. Use the research link to copy it.";
+        showManualCopy("Copy failed.");
       } finally {
         button.removeAttribute("aria-disabled");
         button.removeAttribute("aria-busy");
